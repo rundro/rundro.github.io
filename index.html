@@ -559,6 +559,16 @@
       <div class="container">
         <h2 class="section-title">Our Apps</h2>
         <div class="apps-grid">
+          <div class="app-card" onclick="openAppModal('rich-rivals')">
+            <div class="app-card-image">
+              <img src="RichRivals/icon.png" alt="Rich Rivals Icon" />
+            </div>
+            <div class="app-card-content">
+              <span class="category">Idle Business Tycoon</span>
+              <h3>Rich Rivals</h3>
+              <p>From broke to billionaire. Coming soon</p>
+            </div>
+          </div>
           <div class="app-card" onclick="openAppModal('pocket-capital')">
             <div class="app-card-image">
               <img src="PocketCapital/icon.png" alt="Pocket Capital Icon" />
@@ -649,7 +659,19 @@
       const modalContent = document.getElementById("modalContent");
 
       function openAppModal(appId) {
-        if (appId === "pocket-capital") {
+        if (appId === "rich-rivals") {
+          // Has its own strip of screenshots, so no carousel
+          fetch(`RichRivals/app-details.html`)
+            .then((response) => response.text())
+            .then((html) => {
+              modalContent.innerHTML = html;
+            })
+            .catch((error) => {
+              console.error("Error loading app details:", error);
+              modalContent.innerHTML =
+                "<p>Error loading app details. Please try again later.</p>";
+            });
+        } else if (appId === "pocket-capital") {
           // Load app details from the app's directory
           fetch(`PocketCapital/app-details.html`)
             .then((response) => response.text())
@@ -695,6 +717,9 @@
         appModal.style.display = "block";
         document.body.style.overflow = "hidden";
       }
+
+      // rundro.io/#rich-rivals opens the details right away
+      if (location.hash === "#rich-rivals") openAppModal("rich-rivals");
 
       function closeAppModal() {
         appModal.style.display = "none";
